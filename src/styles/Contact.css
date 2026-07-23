@@ -1,0 +1,534 @@
+/* ==========================
+   CONTACT SECTION
+========================== */
+
+.contact {
+  padding: 100px 8%;
+  background: #0f172a;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated Background */
+
+.contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+      linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+
+  background-size: 45px 45px;
+
+  animation: gridMove 20s linear infinite;
+  opacity: .3;
+}
+
+@keyframes gridMove {
+
+  from{
+    transform: translateY(0);
+  }
+
+  to{
+    transform: translateY(45px);
+  }
+
+}
+
+.contact-container{
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================
+      Heading
+========================== */
+
+.contact-heading{
+  text-align:center;
+  margin-bottom:70px;
+}
+
+.contact-heading span{
+
+  color:#60a5fa;
+  letter-spacing:3px;
+  font-weight:600;
+}
+
+.contact-heading h2{
+
+  margin-top:12px;
+  font-size:3rem;
+  color:#fff;
+}
+
+.contact-heading h2 span{
+
+  color:#3b82f6;
+}
+
+.contact-heading p{
+
+  margin:20px auto;
+  max-width:700px;
+  color:#bcbcbc;
+  line-height:1.8;
+}
+
+.heading-line{
+
+  width:90px;
+  height:5px;
+
+  background:#2563eb;
+
+  border-radius:50px;
+
+  margin:auto;
+}
+
+/* ==========================
+      Layout
+========================== */
+
+.contact-wrapper{
+
+  display:grid;
+
+  grid-template-columns:1fr 1.2fr;
+
+  gap:45px;
+}
+
+/* ==========================
+      Glass Cards
+========================== */
+
+.contact-info,
+.contact-form{
+
+  background:rgba(255,255,255,.05);
+
+  backdrop-filter:blur(18px);
+
+  border:1px solid rgba(255,255,255,.08);
+
+  border-radius:25px;
+
+  padding:35px;
+
+  transition:.4s;
+
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+.contact-info:hover,
+.contact-form:hover{
+
+  transform:translateY(-10px);
+
+  border-color:#2563eb;
+
+  box-shadow:0 15px 40px rgba(37,99,235,.35);
+}
+
+/* ==========================
+      Titles
+========================== */
+
+.contact-info h3,
+.contact-form h3{
+
+  color:white;
+
+  font-size:1.8rem;
+
+  margin-bottom:20px;
+}
+
+.contact-info p{
+
+  color:#c9c9c9;
+
+  line-height:1.8;
+
+  margin-bottom:30px;
+}
+
+/* ==========================
+      Info Cards
+========================== */
+
+.info-card{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:18px;
+
+  padding:18px;
+
+  margin-bottom:18px;
+
+  border-radius:18px;
+
+  background:rgba(255,255,255,.04);
+
+  text-decoration:none;
+
+  transition:.3s;
+}
+
+.info-card:hover{
+
+  background:#1e3a8a;
+
+  transform:translateX(8px);
+}
+
+.info-card .icon{
+
+  width:48px;
+  height:48px;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  border-radius:50%;
+
+  color:#60a5fa;
+
+  font-size:20px;
+
+  background:rgba(96,165,250,.12);
+}
+
+.info-card h4{
+
+  color:white;
+
+  margin-bottom:4px;
+}
+
+.info-card span{
+
+  color:#bdbdbd;
+
+  font-size:.95rem;
+}
+
+/* Resume Button */
+
+.resume-btn{
+
+  display:inline-flex;
+
+  align-items:center;
+
+  gap:10px;
+
+  margin-top:20px;
+
+  padding:14px 25px;
+
+  background:#2563eb;
+
+  color:white;
+
+  border-radius:12px;
+
+  text-decoration:none;
+
+  transition:.3s;
+}
+
+.resume-btn:hover{
+
+  background:#1d4ed8;
+
+  transform:translateY(-4px);
+}
+
+/* ==========================
+      Contact Form
+========================== */
+
+.contact-form form{
+  display:flex;
+  flex-direction:column;
+}
+
+.contact-form label{
+  color:#ffffff;
+  font-size:.95rem;
+  font-weight:500;
+  margin:15px 0 8px;
+}
+
+.input-box{
+  display:flex;
+  align-items:center;
+  gap:12px;
+
+  background:rgba(255,255,255,.04);
+
+  border:1px solid rgba(255,255,255,.08);
+
+  border-radius:14px;
+
+  padding:14px 18px;
+
+  transition:.3s;
+}
+
+.input-box:hover{
+  border-color:#2563eb;
+}
+
+.input-box:focus-within{
+  border-color:#3b82f6;
+  box-shadow:0 0 18px rgba(59,130,246,.25);
+}
+
+.input-box svg{
+  color:#60a5fa;
+  font-size:18px;
+  min-width:18px;
+}
+
+.input-box input{
+
+  width:100%;
+
+  background:transparent;
+
+  border:none;
+
+  outline:none;
+
+  color:#fff;
+
+  font-size:15px;
+}
+
+.input-box input::placeholder{
+  color:#8b8b8b;
+}
+
+.textarea{
+
+  align-items:flex-start;
+}
+
+.textarea textarea{
+
+  width:100%;
+
+  resize:none;
+
+  background:transparent;
+
+  border:none;
+
+  outline:none;
+
+  color:white;
+
+  font-size:15px;
+
+  font-family:inherit;
+}
+
+.textarea textarea::placeholder{
+  color:#8b8b8b;
+}
+
+/* ==========================
+      Button
+========================== */
+
+.contact-form button{
+
+  margin-top:30px;
+
+  height:55px;
+
+  border:none;
+
+  border-radius:14px;
+
+  cursor:pointer;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  gap:12px;
+
+  background:linear-gradient(135deg,#2563eb,#3b82f6);
+
+  color:white;
+
+  font-size:16px;
+
+  font-weight:600;
+
+  transition:.35s;
+}
+
+.contact-form button:hover{
+
+  transform:translateY(-5px);
+
+  box-shadow:0 15px 35px rgba(37,99,235,.35);
+}
+
+.contact-form button svg{
+
+  font-size:18px;
+}
+
+/* ==========================
+      Scroll Animation
+========================== */
+
+.contact-info,
+.contact-form{
+
+  animation:fadeUp .8s ease;
+}
+
+@keyframes fadeUp{
+
+  from{
+
+    opacity:0;
+
+    transform:translateY(40px);
+
+  }
+
+  to{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+  }
+
+}
+
+/* ==========================
+      Responsive
+========================== */
+
+@media(max-width:1100px){
+
+.contact-wrapper{
+
+grid-template-columns:1fr;
+
+}
+
+.contact-info{
+
+order:2;
+
+}
+
+.contact-form{
+
+order:1;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.contact{
+
+padding:80px 25px;
+
+}
+
+.contact-heading h2{
+
+font-size:2.4rem;
+
+}
+
+.contact-info,
+.contact-form{
+
+padding:25px;
+
+}
+
+.info-card{
+
+padding:15px;
+
+}
+
+.resume-btn{
+
+width:100%;
+
+justify-content:center;
+
+}
+
+.contact-form button{
+
+width:100%;
+
+}
+
+}
+
+@media(max-width:500px){
+
+.contact-heading h2{
+
+font-size:2rem;
+
+}
+
+.contact-info h3,
+.contact-form h3{
+
+font-size:1.4rem;
+
+}
+
+.input-box{
+
+padding:12px;
+
+}
+
+.info-card{
+
+flex-direction:column;
+
+text-align:center;
+
+}
+
+.info-card .icon{
+
+margin-bottom:10px;
+
+}
+
+}

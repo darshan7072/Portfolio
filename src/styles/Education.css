@@ -1,0 +1,115 @@
+.education {
+  position: relative;
+  padding: 120px 8%;
+  background: #050816;
+  overflow: hidden;
+}
+
+/* Grid Background */
+.education::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+  opacity: .35;
+}
+
+/* Glow Effects */
+.education::after {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(59,130,246,.25), transparent 70%);
+  top: -120px;
+  right: -150px;
+  filter: blur(80px);
+}
+
+.edu-heading {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  margin-bottom: 70px;
+}
+
+.edu-heading p {
+  color: #38bdf8;
+  letter-spacing: 4px;
+  font-weight: 600;
+}
+
+.edu-heading h2 {
+  font-size: 52px;
+  color: white;
+  margin-top: 10px;
+}
+
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px,1fr));
+  gap: 35px;
+  position: relative;
+  z-index: 2;
+}
+
+.edu-card {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.08);
+  backdrop-filter: blur(18px);
+  border-radius: 24px;
+  padding: 35px;
+  transition: .4s;
+}
+
+.edu-card:hover {
+  transform: translateY(-12px);
+  border-color: #38bdf8;
+  box-shadow: 0 0 35px rgba(56,189,248,.35);
+}
+
+.edu-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 18px;
+  background: linear-gradient(135deg,#2563eb,#38bdf8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 28px;
+  color: white;
+  margin-bottom: 25px;
+}
+
+.edu-card h3 {
+  color: white;
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.edu-card h4 {
+  color: #cbd5e1;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.edu-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #94a3b8;
+}
+
+.edu-bottom span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.edu-bottom svg {
+  color: #38bdf8;
+}

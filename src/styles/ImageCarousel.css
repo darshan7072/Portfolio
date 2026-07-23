@@ -1,0 +1,129 @@
+.carousel {
+  position: relative;
+  width: 100%;
+}
+
+.carousel-image-wrapper {
+  width: 100%;
+  height: 420px;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.carousel-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 18px;
+  user-select: none;
+}
+
+.carousel-image:hover {
+  transform: scale(1.04);
+  transition: 0.4s ease;
+}
+
+/* ===========================
+        Arrow Buttons
+=========================== */
+
+.carousel-btn {
+  position: absolute;
+  top: 42%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(0,0,0,.55);
+  backdrop-filter: blur(12px);
+
+  color: white;
+  font-size: 16px;
+
+  transition: .3s;
+  z-index: 5;
+}
+
+.carousel-btn:hover {
+  background: #2563eb;
+  transform: translateY(-50%) scale(1.08);
+}
+
+.carousel-btn.left {
+  left: 12px;
+}
+
+.carousel-btn.right {
+  right: 12px;
+}
+
+/* ===========================
+          Dots
+=========================== */
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+
+  background: rgba(255,255,255,.35);
+
+  cursor: pointer;
+
+  transition: .3s;
+}
+
+.dot:hover {
+  background: #60a5fa;
+}
+
+.dot.active {
+  width: 28px;
+  border-radius: 20px;
+  background: #2563eb;
+}
+
+/* ===========================
+        Responsive
+=========================== */
+
+@media (max-width:768px){
+
+.carousel-image-wrapper{
+    height:220px;
+}
+
+.carousel-btn{
+    width:36px;
+    height:36px;
+}
+
+}
+
+@media (max-width:480px){
+
+.carousel-image-wrapper{
+    height:190px;
+}
+
+.carousel-btn{
+    width:32px;
+    height:32px;
+}
+
+}

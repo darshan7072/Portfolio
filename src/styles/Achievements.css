@@ -1,0 +1,259 @@
+/* ===========================
+   Achievements Section
+=========================== */
+
+.achievements {
+  width: 100%;
+  padding: 100px 8%;
+  background: #0f172a;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated Grid Background */
+
+.achievements::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+      linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 45px 45px;
+  animation: gridMove 18s linear infinite;
+  opacity: .35;
+}
+
+@keyframes gridMove {
+
+    from{
+        transform: translateY(0);
+    }
+
+    to{
+        transform: translateY(45px);
+    }
+
+}
+
+/* ===========================
+      Heading
+=========================== */
+
+.achievement-heading{
+    position: relative;
+    z-index:2;
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.achievement-heading h2{
+
+    font-size:3rem;
+    color:#fff;
+    font-weight:700;
+}
+
+.achievement-heading span{
+
+    color:#3b82f6;
+}
+
+.achievement-heading p{
+
+    max-width:750px;
+    margin:20px auto 0;
+    color:#b5b5b5;
+    line-height:1.7;
+    font-size:1.05rem;
+}
+
+/* ===========================
+      Cards Grid
+=========================== */
+
+.achievement-container{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(420px,1fr));
+    gap:40px;
+
+    position:relative;
+    z-index:2;
+}
+
+/* ===========================
+      Card
+=========================== */
+
+.achievement-card{
+
+    background:rgba(255,255,255,.05);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    transition:.4s;
+
+    box-shadow:
+    0 8px 25px rgba(0,0,0,.35);
+}
+
+.achievement-card:hover{
+
+    transform:translateY(-12px);
+
+    border-color:#2563eb;
+
+    box-shadow:
+
+    0 20px 45px rgba(37,99,235,.35);
+}
+
+/* ===========================
+      Content
+=========================== */
+
+.achievement-content{
+
+    padding:28px;
+}
+
+.badge{
+
+    display:inline-block;
+
+    padding:8px 18px;
+
+    background:#2563eb;
+
+    color:white;
+
+    border-radius:40px;
+
+    font-size:.9rem;
+
+    margin-bottom:18px;
+
+    font-weight:600;
+}
+
+.achievement-content h3{
+
+    color:white;
+
+    font-size:1.6rem;
+
+    margin-bottom:8px;
+}
+
+.achievement-content h4{
+
+    color:#60a5fa;
+
+    font-size:1rem;
+
+    margin-bottom:18px;
+
+    font-weight:500;
+}
+
+.achievement-content p{
+
+    color:#cfcfcf;
+
+    line-height:1.8;
+
+    font-size:.97rem;
+}
+
+/* ===========================
+    Hover Effect
+=========================== */
+
+.achievement-card:hover .badge{
+
+    background:#1d4ed8;
+}
+
+.achievement-card:hover h3{
+
+    color:#60a5fa;
+}
+
+/* ===========================
+     Responsive
+=========================== */
+
+@media(max-width:992px){
+
+.achievement-container{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.achievements{
+
+padding:80px 25px;
+
+}
+
+.achievement-heading h2{
+
+font-size:2.4rem;
+
+}
+
+.achievement-content{
+
+padding:22px;
+
+}
+
+}
+
+@media(max-width:500px){
+
+.achievement-heading h2{
+
+font-size:2rem;
+
+}
+
+.achievement-container{
+
+grid-template-columns:1fr;
+
+}
+
+.achievement-card{
+
+border-radius:18px;
+
+}
+
+.badge{
+
+font-size:.8rem;
+
+padding:6px 14px;
+
+}
+
+.achievement-content h3{
+
+font-size:1.3rem;
+
+}
+
+}
