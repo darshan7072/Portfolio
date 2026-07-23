@@ -1,44 +1,102 @@
 import "../styles/Navbar.css";
+import { useState } from "react";
+import { FaBars, FaTimes, FaMoon } from "react-icons/fa";
 
 function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const navLinks = [
+    { name: "Home", link: "#home" },
+    { name: "Education", link: "#education" },
+    { name: "Skills", link: "#skills" },
+    { name: "Projects", link: "#projects" },
+    { name: "Achievements", link: "#achievements" },
+    { name: "Contact", link: "#contact" },
+  ];
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
+
   return (
-    <header className="navbar">
+    <>
+      <header className="navbar">
+        {/* Logo */}
+        <a href="#home" className="logo">
+          <span>D</span>arshan.
+        </a>
 
-      <div className="logo">
-        <span>D</span>arshan.
-      </div>
+        {/* Desktop Navigation */}
+        <nav className="desktop-nav">
+          <ul className="nav-links">
+            {navLinks.map((item) => (
+              <li key={item.name}>
+                <a href={item.link}>{item.name}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-      <nav>
-        <ul className="nav-links">
+        {/* Right Side Icons */}
+        <div className="nav-right">
+          {/* Theme Button (Functionality later) */}
+          <button className="theme-btn">
+            <FaMoon />
+          </button>
 
-          <li>
-            <a href="#home">Home</a>
-          </li>
+          {/* Hamburger */}
+          <button
+            className="menu-btn"
+            onClick={() => setMenuOpen(true)}
+          >
+            <FaBars />
+          </button>
+        </div>
+      </header>
 
-          <li>
-            <a href="#education">Education</a>
-          </li>
+      {/* Overlay */}
+      <div
+        className={
+          menuOpen ? "menu-overlay active" : "menu-overlay"
+        }
+        onClick={closeMenu}
+      ></div>
 
-          <li>
-            <a href="#skills">Skills</a>
-          </li>
+      {/* Mobile Menu */}
+      <div
+        className={
+          menuOpen ? "mobile-menu active" : "mobile-menu"
+        }
+      >
+        <div className="mobile-top">
 
-          <li>
-            <a href="#projects">Projects</a>
-          </li>
+          <div className="logo">
+            <span>D</span>arshan.
+          </div>
 
-          <li>
-            <a href="#achievements">Achievements</a>
-          </li>
+          <button
+            className="close-btn"
+            onClick={closeMenu}
+          >
+            <FaTimes />
+          </button>
 
-          <li>
-            <a href="#contact">Contact</a>
-          </li>
+        </div>
 
+        <ul>
+          {navLinks.map((item) => (
+            <li key={item.name}>
+              <a
+                href={item.link}
+                onClick={closeMenu}
+              >
+                {item.name}
+              </a>
+            </li>
+          ))}
         </ul>
-      </nav>
-
-    </header>
+      </div>
+    </>
   );
 }
 

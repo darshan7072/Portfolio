@@ -42,7 +42,7 @@ const projects = [
       "IoT-based water leakage detection system using ESP32 with real-time monitoring and alert generation.",
     tech: ["ESP32", "IoT", "Firebase", "Arduino","Water Flow Sensor","GPS"],
     github: "https://github.com/darshan7072/HydroLeak-IoT-Based-Water-Leakage-Monitoring-System",
-    live: "#",
+    // live: "#",
   },
 ];
 
@@ -108,17 +108,25 @@ export default function Projects() {
 
                 </div>
 
-                <div className="project-buttons">
+               <div className="project-buttons">
+  <a
+    href={project.github}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <FaGithub /> GitHub
+  </a>
 
-                  <a href={project.github}>
-                    <FaGithub /> GitHub
-                  </a>
-
-                  <a href={project.live}>
-                    <FaExternalLinkAlt /> Live Demo
-                  </a>
-
-                </div>
+  {project.live && (
+    <a
+      href={project.live}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <FaExternalLinkAlt /> Live Demo
+    </a>
+  )}
+</div>
 
               </div>
 
