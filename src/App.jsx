@@ -1,3 +1,4 @@
+import BackgroundVideo from "./components/BackgroundVideo";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Education from "./components/Education";
@@ -9,18 +10,14 @@ import Contact from "./components/Contact";
 function App() {
   return (
     <>
+      <BackgroundVideo />
+
       <Navbar />
-
       <Hero />
-
       <Education />
-
       <Skills />
-
       <Projects />
-
       <Achievements />
-
       <Contact />
     </>
   );
