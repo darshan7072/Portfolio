@@ -1,5 +1,7 @@
 import "../styles/Contact.css";
 import { motion } from "framer-motion";
+import { useRef, useState } from "react";
+import emailjs from "@emailjs/browser";
 
 import {
   FaPhoneAlt,
@@ -13,11 +15,55 @@ import {
 } from "react-icons/fa";
 
 export default function Contact() {
+
+  const form = useRef();
+
+  const [loading, setLoading] = useState(false);
+
+  const sendEmail = (e) => {
+
+    e.preventDefault();
+
+    setLoading(true);
+
+    emailjs
+      .sendForm(
+        "service_mwt1txt",
+        "template_a9tmrov",
+        form.current,
+        "31qB4CymtxdJAaQvE"
+      )
+
+      .then(() => {
+
+        alert("✅ Message Sent Successfully!");
+
+        form.current.reset();
+
+        setLoading(false);
+
+      })
+
+      .catch((error) => {
+
+        console.log(error);
+
+        alert(error.text || "❌ Failed to send message.");
+
+        setLoading(false);
+
+      });
+
+  };
+
   return (
+
     <section className="contact" id="contact">
+
       <div className="contact-container">
 
         {/* Heading */}
+
         <motion.div
           className="contact-heading"
           initial={{ opacity: 0, y: 60 }}
@@ -25,6 +71,7 @@ export default function Contact() {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
+
           <span>GET IN TOUCH</span>
 
           <h2>
@@ -32,27 +79,33 @@ export default function Contact() {
           </h2>
 
           <p>
-            Building innovative solutions through AI, Full Stack Development, and IoT. Let's connect!
+            Building innovative solutions through AI,
+            Full Stack Development and IoT.
+            Let's connect!
           </p>
 
           <div className="heading-line"></div>
+
         </motion.div>
 
         <div className="contact-wrapper">
 
-          {/* Left Side */}
+          {/* LEFT */}
+
           <motion.div
             className="contact-info"
             initial={{ opacity: 0, x: -80 }}
             whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7 }}
+            transition={{ duration: .7 }}
             viewport={{ once: true }}
           >
+
             <h3>Reach Out to Me</h3>
 
             <p>
-              I'm always open to discussing new ideas,
-              internship opportunities and innovative AI projects.
+              I'm always open to discussing
+              internships, AI projects,
+              collaborations and freelance work.
             </p>
 
             <div className="info-card">
@@ -63,13 +116,16 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="info-card">
+            <a
+              href="mailto:darshanpawar7072@gmail.com"
+              className="info-card social-card"
+            >
               <FaEnvelope className="icon" />
               <div>
                 <h4>Email</h4>
                 <span>darshanpawar7072@gmail.com</span>
               </div>
-            </div>
+            </a>
 
             <div className="info-card">
               <FaMapMarkerAlt className="icon" />
@@ -80,16 +136,24 @@ export default function Contact() {
             </div>
 
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/darshan-pawar-47a3a8299"
               target="_blank"
               rel="noreferrer"
               className="info-card social-card"
             >
+
               <FaLinkedin className="icon" />
+
               <div>
+
                 <h4>LinkedIn</h4>
-                <span>linkedin.com/in/yourprofile</span>
+
+                <span>
+                  linkedin.com/in/darshan-pawar-47a3a8299
+                </span>
+
               </div>
+
             </a>
 
             <a
@@ -98,11 +162,19 @@ export default function Contact() {
               rel="noreferrer"
               className="info-card social-card"
             >
+
               <FaGithub className="icon" />
+
               <div>
+
                 <h4>GitHub</h4>
-                {/* <span>github.com/</span> */}
+
+                <span>
+                  github.com/darshan7072
+                </span>
+
               </div>
+
             </a>
 
             <a
@@ -110,12 +182,16 @@ export default function Contact() {
               download
               className="resume-btn"
             >
-              <FaDownload />
-              Download Resume
-            </a>
-          </motion.div>
 
-          {/* Right Side */}
+              <FaDownload />
+
+              Download Resume
+
+            </a>
+
+          </motion.div>
+                    {/* RIGHT */}
+
           <motion.div
             className="contact-form"
             initial={{ opacity: 0, x: 80 }}
@@ -123,62 +199,99 @@ export default function Contact() {
             transition={{ duration: 0.7 }}
             viewport={{ once: true }}
           >
+
             <h3>
               <FaPaperPlane /> Send me a message
             </h3>
 
-            <form>
+            <form ref={form} onSubmit={sendEmail}>
+
+              {/* Name */}
 
               <label>Name</label>
 
               <div className="input-box">
+
                 <FaUser />
+
                 <input
                   type="text"
-                  placeholder="John Doe"
+                  name="from_name"
+                  placeholder="Enter your name"
+                  required
                 />
+
               </div>
+
+              {/* Email */}
 
               <label>Email</label>
 
               <div className="input-box">
+
                 <FaEnvelope />
+
                 <input
                   type="email"
-                  placeholder="john@example.com"
+                  name="from_email"
+                  placeholder="Enter your email"
+                  required
                 />
+
               </div>
+
+              {/* Subject */}
 
               <label>Subject</label>
 
               <div className="input-box">
+
                 <FaPaperPlane />
+
                 <input
                   type="text"
-                  placeholder="Let's work together"
+                  name="subject"
+                  placeholder="Project / Internship / Collaboration"
+                  required
                 />
+
               </div>
+
+              {/* Message */}
 
               <label>Message</label>
 
               <div className="input-box textarea">
+
                 <textarea
+                  name="message"
                   rows="6"
-                  placeholder="How can I help you?"
+                  placeholder="Write your message..."
+                  required
                 ></textarea>
+
               </div>
 
-              <button type="submit">
+              <button
+                type="submit"
+                disabled={loading}
+              >
+
                 <FaPaperPlane />
-                Send Message
+
+                {loading ? "Sending..." : "Send Message"}
+
               </button>
 
             </form>
+
           </motion.div>
 
         </div>
 
       </div>
+
     </section>
+
   );
 }

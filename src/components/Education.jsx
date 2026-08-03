@@ -18,7 +18,7 @@ function Education() {
       institute:
         "K.K. Wagh Institute of Engineering Education & Research, Nashik",
       year: "2023 - Present",
-      score: "CGPA: 8.37",
+      score: "CGPA: 8.41",
       status: "Currently Pursuing",
       color: "primary",
     },
